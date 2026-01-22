@@ -11,6 +11,7 @@ import os
 import pandas as pd
 import plotly.express as px
 import numpy as np
+import socket
 
 def init_database() -> SQLDatabase:
     user = os.getenv('MYSQL_USER', 'MYSQL_USER')
@@ -20,6 +21,11 @@ def init_database() -> SQLDatabase:
     database = os.getenv('MYSQL_DATABASE', 'MYSQL_DATABASE')
     db_uri = f"mysql+mysqlconnector://{user}:{password}@{host}:{port}/{database}"
     return SQLDatabase.from_uri(db_uri)
+    try:
+      socket.gethostbyname(host)
+    except:
+      st.error("Database host unreachable")
+      return None
 
 def get_sql_chain(db):
   template = """
